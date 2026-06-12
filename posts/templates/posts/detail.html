@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }} | Meu Blog</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+        .meta { color: #666; font-size: 14px; margin-bottom: 20px; }
+        .back-link { display: inline-block; margin-top: 40px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>{{ post.title }}</h1>
+    <p class="meta">Publicado por <strong>{{ post.author.username }}</strong> em {{ post.created_at|date:"d/m/Y às H:i" }}</p>
+    
+    <div class="content">
+        {{ post.body|linebreaks }}
+    </div>
+
+    <a href="{% url 'posts:post_list' %}" class="back-link">← Voltar para a lista</a>
+</body>
+</html>

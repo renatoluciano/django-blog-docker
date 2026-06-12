@@ -1,0 +1,31 @@
+html<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Blog de Sucesso</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+        .post { margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .post-title a { color: #333; text-decoration: none; font-size: 28px; }
+        .post-title a:hover { color: #007bff; }
+        .meta { color: #666; font-size: 14px; }
+    </style>
+</</head>
+<body>
+    <h1>Bem-vindo ao Meu Blog 🐋</h1>
+    <hr>
+
+    {% for post in posts %}
+        <div class="post">
+            <h2 class="post-title">
+                <a href="{% url 'posts:post_detail' post.slug %}">{{ post.title }}</a>
+            </h2>
+            <p class="meta">Por {{ post.author.username }} em {{ post.created_at|date:"d/m/Y" }}</p>
+            <p>{{ post.body|truncatewords:30 }}</p>
+            <a href="{% url 'posts:post_detail' post.slug %}">Ler mais...</a>
+        </div>
+    {% empty %}
+        <p>Nenhum post publicado ainda. Vá ao painel admin e crie o seu primeiro!</p>
+    {% endfor %}
+</body>
+</html>

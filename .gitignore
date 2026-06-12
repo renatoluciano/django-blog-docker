@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Ambientes Virtuais e IDEs
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+
+# Django e Banco de Dados (Segurança)
+.env
+db.sqlite3
+staticfiles/
+media/
+
+# Docker
+.docker/
